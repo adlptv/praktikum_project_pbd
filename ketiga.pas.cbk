@@ -1,0 +1,92 @@
+unit ketiga;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, StdCtrls, Mask, DBCtrls, DB, ZAbstractRODataset,
+  ZAbstractDataset, ZDataset, ZAbstractConnection, ZConnection;
+
+type
+  TForm3 = class(TForm)
+    ZConnection1: TZConnection;
+    zqryLogin: TZQuery;
+    DataSource1: TDataSource;
+    Label1: TLabel;
+    Label2: TLabel;
+    Label3: TLabel;
+    Button1: TButton;
+    edt1: TEdit;
+    edt2: TEdit;
+    Button2: TButton;
+    procedure Button1Click(Sender: TObject);
+    procedure Button2Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  Form3: TForm3;
+  i,z: Integer;
+  a,b,c: string;
+
+implementation
+
+uses kesatu, keempat, kelima;
+
+{$R *.dfm}
+
+procedure TForm3.Button1Click(Sender: TObject);
+begin
+  if zqryLogin.Active then
+    zqryLogin.Close;
+
+  zqryLogin.Open;
+
+  z := 0; // Reset nilai z sebelum cek login
+
+  for i := 1 to zqryLogin.RecordCount do
+  begin
+    a := zqryLogin['role'];
+    b := zqryLogin['username'];
+    c := zqryLogin['password'];
+
+    if ((edt1.Text = b) and (edt2.Text = c) and (a = 'Guru')) then
+    begin
+      z := 1;
+      Break; // Keluar dari loop setelah menemukan kecocokan
+    end
+    else if ((edt1.Text = b) and (edt2.Text = c) and (a = 'Siswa')) then
+    begin
+      z := 2;
+      Break; // Keluar dari loop setelah menemukan kecocokan
+    end
+    else
+      zqryLogin.Next;
+  end;
+
+  if z = 1 then
+  begin
+    MessageDlg('Selamat datang Guru', mtInformation, [mBOK], 0);
+    Form3.Hide;
+    Form4.Show;
+  end
+  else if z = 2 then
+  begin
+    MessageDlg('Selamat datang Siswa', mtInformation, [mBOK], 0);
+    Form3.Hide;
+    Form4.Show;
+  end
+  else
+    MessageDlg('Username atau password salah!', mtError, [mbOK], 0);
+end;
+
+procedure TForm3.Button2Click(Sender: TObject);
+begin
+  Form5.ShowModal;
+end;
+
+end.
+
