@@ -69,14 +69,15 @@ begin
   end
   else if ARole = 'asisten' then
   begin
-    MenuDataMaster.Visible := True;
-    MenuMataKuliah.Visible := False; // Maybe only view?
-    MenuTransaksi.Visible := True;
-    MenuPendaftaran.Visible := False; // Asisten might verify, but let's assume limited
-    MenuLaporan.Visible := True;
+    MenuDataMaster.Visible := False; // Asisten doesn't manage master data like User/Mata Kuliah usually
+    MenuMataKuliah.Visible := True;  // Maybe allow viewing Mata Kuliah
+    MenuTransaksi.Visible := False;  // Asisten doesn't do pendaftaran/pembayaran
+    MenuLaporan.Visible := True;     // Access to Nilai is key for Asisten
+    MenuNilai.Caption := 'Input Nilai';
   end
   else if ARole = 'praktikan' then
   begin
+    MenuDataMaster.Visible := False;
     MenuTransaksi.Visible := True;
     MenuPendaftaran.Visible := True;
     MenuPembayaran.Visible := True;

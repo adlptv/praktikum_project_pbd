@@ -46,7 +46,7 @@ begin
   begin
     Close;
     SQL.Clear;
-    SQL.Add('SELECT * FROM user WHERE username = :user AND password = :pass');
+    SQL.Add('SELECT * FROM user WHERE username = :user AND password = :pass AND status = ''active''');
     Params.ParamByName('user').AsString := edtUsername.Text;
     Params.ParamByName('pass').AsString := edtPassword.Text;
     Open;
